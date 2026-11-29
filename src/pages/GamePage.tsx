@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { SortBoard } from "../components/SortBoard.tsx";
 import { Leaderboard } from "../components/Leaderboard.tsx";
+import { GameTopBar, LeaderboardIcon, useLeaderboardJump } from "../components/GameTopBar.tsx";
 import { AuthModal } from "../components/AuthModal.tsx";
 import { Confetti } from "../components/Confetti.tsx";
 import { AchievementToastStack } from "../components/AchievementToast.tsx";
@@ -173,6 +174,7 @@ export const GamePage: React.FC = () => {
   const [leaderboardKey, setLeaderboardKey] = useState(0);
   const [scoreStatus, setScoreStatus] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [showAchievements, setShowAchievements] = useState(false);
+  const leaderboardJump = useLeaderboardJump();
   const [showLevels, setShowLevels] = useState(false);
   const [newlyUnlocked, setNewlyUnlocked] = useState<Achievement[] | null>(null);
   const [showConfetti, setShowConfetti] = useState(false);
@@ -447,36 +449,21 @@ export const GamePage: React.FC = () => {
     ) : null;
 
   return (
-    <div className="min-h-screen bg-ink text-paper flex flex-col items-center px-4 py-6 gap-5">
-      <header className="w-full max-w-xl flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <Wordmark />
-          <h1 className="font-display font-semibold text-lg truncate">Sortezy</h1>
-        </div>
-        <div className="flex items-center gap-3 shrink-0">
-          {mode === "daily" && progress && (
-            <div className="flex items-center gap-1.5 text-sm text-paper/80 font-mono" aria-label="Time">
-              <TimerIcon className="w-4 h-4" />
-              {formatTime(dailyTime)}
-            </div>
-          )}
-          {save.streak > 0 && (
-            <div className="flex items-center gap-1 text-sm text-present font-mono" title="Daily streak">
-              <Flame className="w-4 h-4" />
-              {save.streak}
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={() => setShowAchievements(true)}
-            className="flex items-center gap-1.5 text-sm text-muted hover:text-paper transition-colors"
-            aria-label="Achievements"
-          >
-            <Award className="w-4 h-4" />
-            {save.unlockedAchievements.length}/{ACHIEVEMENTS.length}
-          </button>
-        </div>
-      </header>
+    <div className="bgw-page min-h-screen bg-ink text-paper flex flex-col items-center px-4 py-6 gap-5">
+      <GameTopBar
+        className="-mx-4 -mt-6 w-[calc(100%+2rem)]"
+        title="Sortezy"
+        logo={<Wordmark />}
+        note={leaderboardJump.note}
+        left={[
+          { label: "Awards", icon: <Award />, value: `${save.unlockedAchievements.length}/${ACHIEVEMENTS.length}`, onClick: () => setShowAchievements(true), hideOnPhone: true },
+        ]}
+        right={[
+          ...(mode === "daily" && progress ? [{ label: "Time", icon: <TimerIcon />, value: formatTime(dailyTime) }] : []),
+          { label: "Streak", icon: <Flame />, value: save.streak > 0 ? save.streak : undefined, active: save.streak > 0 },
+          { label: "Leaderboard", icon: <LeaderboardIcon />, onClick: leaderboardJump.jump },
+        ]}
+      />
 
       {showConfetti && <Confetti durationMs={1800} />}
       {newlyUnlocked && newlyUnlocked.length > 0 && <AchievementToastStack achievements={newlyUnlocked} onDone={() => setNewlyUnlocked(null)} />}
