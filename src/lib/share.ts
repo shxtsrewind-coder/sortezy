@@ -1,6 +1,6 @@
 import { formatTime } from "../hooks/useTimer.ts";
 
-export const GAME_URL = "https://sortezy.bgameworld.com/";
+export const GAME_URL = "https://bgameworld.com/play/sortezy/";
 
 /** Spoiler-free result: stars, moves against the target, and time. */
 export function buildShareText(opts: { date: string; moves: number; target: number; stars: number; hints: number; timeMs: number }): string {

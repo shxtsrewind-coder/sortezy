@@ -60,11 +60,11 @@ const PLAY_CHOICE_KEY = "sortezy.playChoice";
 const SYMBOLS_KEY = "sortezy.symbols";
 
 const OTHER_GAMES = [
-  { name: "Wordezy", url: "https://wordezy.bgameworld.com/" },
-  { name: "Wordezy Search", url: "https://wordezysearch.bgameworld.com/" },
-  { name: "Wordezy Scramble", url: "https://wordezyscramble.bgameworld.com/" },
-  { name: "Wordezy Ladder", url: "https://wordezyladder.bgameworld.com/" },
-  { name: "When & Where", url: "https://whenandwhere.bgameworld.com/" },
+  { name: "Wordezy", url: "https://bgameworld.com/play/wordezy/" },
+  { name: "Wordezy Search", url: "https://bgameworld.com/play/wordezy-search/" },
+  { name: "Wordezy Scramble", url: "https://bgameworld.com/play/wordezy-scramble/" },
+  { name: "Wordezy Ladder", url: "https://bgameworld.com/play/wordezy-ladder/" },
+  { name: "When & Where", url: "https://bgameworld.com/play/when-and-where/" },
 ];
 
 /** Four little tubes in the brand colours, the last one corked. */
